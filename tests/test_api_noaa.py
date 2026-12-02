@@ -23,7 +23,7 @@ async def test_fetch_daily_data_translates_offset_and_synthesizes_ids() -> None:
     ) as client:
         page = await fetch_daily_data(
             client,
-            token="test-token",
+            token="world-ref-test-token",
             station_id="GHCND:USW00023174",
             start_date="2026-01-01",
             end_date="2026-01-01",
