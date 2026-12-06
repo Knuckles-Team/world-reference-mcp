@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
-__all__ = ["UnknownEntityTypeError", "UnknownOntologyError"]
+__all__ = [
+    "EmptyPlaceQueryError",
+    "UnknownEntityTypeError",
+    "UnknownOntologyError",
+]
 
 
 class UnknownOntologyError(ValueError):
@@ -11,3 +15,7 @@ class UnknownOntologyError(ValueError):
 
 class UnknownEntityTypeError(ValueError):
     """A caller asked for a Wikidata alignment entity type this package lacks."""
+
+
+class EmptyPlaceQueryError(ValueError):
+    """A caller asked for a place search without naming a place."""

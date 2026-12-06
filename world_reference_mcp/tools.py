@@ -8,6 +8,9 @@ from fastmcp import FastMCP
 from scion_sdk.connector_hooks import RegistrationContext
 
 from world_reference_mcp.mcp.clients import Clients
+from world_reference_mcp.mcp.tools_geocoding import (
+    register_geocoding_tools as _register_geocoding_tools,
+)
 from world_reference_mcp.mcp.tools_nutrition import (
     register_nutrition_tools as _register_nutrition_tools,
 )
@@ -28,12 +31,13 @@ __all__ = ["register_business_surface", "register_tools"]
 
 
 def register_business_surface(server: FastMCP[Any], clients: Clients) -> None:
-    """Attach all five business families to one shared client state."""
+    """Attach all six business families to one shared client state."""
     _register_taxonomy_tools(server, clients)
     _register_term_tools(server, clients)
     _register_nutrition_tools(server, clients)
     _register_observation_tools(server, clients)
     _register_wikidata_tools(server, clients)
+    _register_geocoding_tools(server, clients)
 
 
 def register_tools(context: RegistrationContext) -> None:
