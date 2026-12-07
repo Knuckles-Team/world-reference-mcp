@@ -94,6 +94,6 @@ None. The constitution check passed.
 
 ## Cross-repo seams
 
-- Binds the medulla contract `specs/geospatial-world-model/contracts/connector-geospatial-mapping.md` (MEDULLA-GEOSPATIAL-R001): the hint names the core `Place` class, declared once in core-foundation-v1 and reused by geospatial-v1; the connector never re-declares it.
+- Binds the medulla contract `specs/geospatial-world-model/contracts/connector-geospatial-mapping.md` (MEDULLA-GEOSPATIAL-R001): the hint names the core `Place` class, declared once in core-foundation-v1 and reused by geospatial-v1; the connector never redeclares it.
 - Binds the scion-sdk contract `specs/scion-source-ingest/contracts/geospatial-live-feed.md` (SCION-SOURCE-INGEST-R018): the source declaration follows the family convention.
 - Place-level Wikidata QID alignment is a named follow-on row; this area reuses the existing country alignment (P297) per D4.

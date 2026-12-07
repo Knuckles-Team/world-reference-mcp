@@ -116,7 +116,5 @@ async def search_places(
     """
     document = await search_photon(client, query=query, limit=limit)
     if not document["places"] and fallback_client is not None:
-        document = await search_nominatim(
-            fallback_client, query=query, limit=limit
-        )
+        document = await search_nominatim(fallback_client, query=query, limit=limit)
     return document

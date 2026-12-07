@@ -19,9 +19,7 @@ def register_geocoding_tools(mcp: FastMCP, clients: Clients) -> None:
     """Register the place-search tool."""
 
     @mcp.tool(tags={"geocoding"}, annotations=READ_ONLY)
-    async def geocode_place_search(
-        query: str, limit: int = 10
-    ) -> dict[str, Any]:
+    async def geocode_place_search(query: str, limit: int = 10) -> dict[str, Any]:
         """Search places by name through the keyless Photon geocoder.
 
         When Photon answers with no candidates and the operator has
@@ -35,9 +33,7 @@ def register_geocoding_tools(mcp: FastMCP, clients: Clients) -> None:
         if not text:
             raise EmptyPlaceQueryError("a place search must name a place")
         if len(text) > MAX_QUERY_LENGTH:
-            raise ValueError(
-                f"the query exceeds {MAX_QUERY_LENGTH} characters"
-            )
+            raise ValueError(f"the query exceeds {MAX_QUERY_LENGTH} characters")
         if not 1 <= limit <= MAX_LIMIT:
             raise ValueError(f"limit {limit} is outside 1..{MAX_LIMIT}")
         client = await clients.photon.paced_client()

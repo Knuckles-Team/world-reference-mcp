@@ -88,9 +88,7 @@ async def test_the_tool_refuses_an_over_long_query() -> None:
     register_geocoding_tools(mcp, Clients())
     async with Client(mcp) as client:
         with pytest.raises(ToolError, match="200 characters"):
-            await client.call_tool(
-                "geocode_place_search", {"query": "x" * 201}
-            )
+            await client.call_tool("geocode_place_search", {"query": "x" * 201})
 
 
 # spec: CONN-WORLD-REFERENCE-MCP-GEODATA-R002
@@ -121,7 +119,9 @@ async def test_nominatim_search_maps_fields() -> None:
 # spec: CONN-WORLD-REFERENCE-MCP-GEODATA-R002
 @pytest.mark.spec("CONN-WORLD-REFERENCE-MCP-GEODATA-R002")
 @pytest.mark.asyncio
-async def test_the_search_falls_back_to_nominatim_when_photon_has_no_candidates() -> None:
+async def test_the_search_falls_back_to_nominatim_when_photon_has_no_candidates() -> (
+    None
+):
     def photon_empty(request: httpx.Request) -> httpx.Response:
         return json_response({"type": "FeatureCollection", "features": []})
 
@@ -189,7 +189,9 @@ async def test_the_tool_uses_the_configured_nominatim_fallback(
         return {"source": "photon", "places": []}
 
     monkeypatch.setattr(
-        config, "NOMINATIM", replace(config.NOMINATIM, base_url="https://nominatim.example.org")
+        config,
+        "NOMINATIM",
+        replace(config.NOMINATIM, base_url="https://nominatim.example.org"),
     )
     monkeypatch.setattr(geocoding, "search_places", fake_search_places)
 
@@ -231,9 +233,13 @@ def test_the_surface_models_places_not_people() -> None:
         if location.name == "place-reference-search":
             assert all("person" not in held.lower() for held in location.holds)
     prompt = json.loads(
-        (ROOT / "prompts" / "world-reference-geographer.json").read_text(encoding="utf-8")
+        (ROOT / "prompts" / "world-reference-geographer.json").read_text(
+            encoding="utf-8"
+        )
     )
-    assert any("never people" in line for line in prompt["agent"]["guardrails"]["never"])
+    assert any(
+        "never people" in line for line in prompt["agent"]["guardrails"]["never"]
+    )
     skill = (ROOT / "skills" / "world-reference-geocoding" / "SKILL.md").read_text(
         encoding="utf-8"
     )
