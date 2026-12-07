@@ -88,7 +88,7 @@ None. The constitution check passed.
 ## Production caller chain
 
 - `CONN-WORLD-REFERENCE-MCP-GEODATA-R001`: the served tool `geocode_place_search` (`world_reference_mcp/mcp/tools_geocoding.py`) calls `search_photon` (`world_reference_mcp/api/geocoding.py`) over the paced Photon client (`world_reference_mcp/mcp/clients.py`).
-- `CONN-WORLD-REFERENCE-MCP-GEODATA-R002`: the same tool calls `search_places` (`world_reference_mcp/api/geocoding.py`), which falls back to `search_nominatim` over the paced Nominatim client only when `config.NOMINATIM.base_url` is set.
+- `CONN-WORLD-REFERENCE-MCP-GEODATA-R002`: the same tool calls `search_places` (`world_reference_mcp/api/geocoding.py`), which falls back to `search_nominatim` over the paced Nominatim client only when `config.NOMINATIM.base_url` is set; the bound test `test_the_tool_uses_the_configured_nominatim_fallback` proves the configured path hands the fallback client to the search, pairing with the unset-path test T-006.
 - `CONN-WORLD-REFERENCE-MCP-GEODATA-R003`: the SDK `load_declaration` reads `world_reference_mcp/connector_sources.py::SOURCES`; certification resolves the `Place` hint against the packaged core ontology.
 - `CONN-WORLD-REFERENCE-MCP-GEODATA-R004`: the geographer prompt and the geocoding skill carry the boundary into every served surface.
 
