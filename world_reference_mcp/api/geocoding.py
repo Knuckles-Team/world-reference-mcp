@@ -32,7 +32,7 @@ MAX_LIMIT = 100
 def _coordinate(value: Any) -> float | None:
     """One source coordinate as a float; an unreadable coordinate stays None."""
     try:
-        return float(value)  # type: ignore[arg-type]
+        return float(value)
     except (TypeError, ValueError):
         return None
 
