@@ -199,6 +199,30 @@ CONTRACTS = (
             ),
         ),
     ),
+    ToolUseContract(
+        "search-places",
+        (
+            ToolStep(
+                "geocode_place_search",
+                params=("query", "limit"),
+                result=("query", "source", "places"),
+                refusals=(
+                    Refusal(
+                        "EMPTY_QUERY",
+                        "a place search must name a place",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "the query or the limit is outside the tool's documented bounds",
+                    ),
+                    Refusal(
+                        "RATE_LIMITED",
+                        "the vendor API throttles the request after the process's paced interval",
+                    ),
+                ),
+            ),
+        ),
+    ),
 )
 
 LINKS = (
@@ -247,6 +271,12 @@ LINKS = (
         skills=("world-reference-observations",),
     ),
     SurfaceLink(
+        "search-places",
+        tools=("geocode_place_search",),
+        prompts=("world-reference-operator", "world-reference-geographer"),
+        skills=("world-reference-geocoding",),
+    ),
+    SurfaceLink(
         "world-reference-mcp-operations",
         tools=(
             "taxonomy_ncbi_search",
@@ -255,6 +285,7 @@ LINKS = (
             "noaa_ghcnd_daily",
             "reference_term_list",
             "wikidata_alignment_search",
+            "geocode_place_search",
         ),
         skills=("world-reference-mcp-operations",),
     ),
@@ -320,6 +351,13 @@ LOCATIONS = (
         route_param="entity_type",
         federation_key="wikidata_id",
     ),
+    DataLocation(
+        "place-reference-search",
+        ("Place",),
+        "WORLD_REFERENCE_PHOTON_BASE_URL",
+        "geocode_place_search",
+        federation_key="place_ref",
+    ),
 )
 
 ROLES = (
@@ -337,4 +375,5 @@ ROLES = (
         "environment-analyst",
         tasks=("find-organism-occurrences", "read-weather-observations"),
     ),
+    BusinessRole("geographer", tasks=("search-places",)),
 )

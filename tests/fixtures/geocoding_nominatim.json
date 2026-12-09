@@ -1,0 +1,19 @@
+[
+  {
+    "place_id": "2623456",
+    "osm_type": "node",
+    "osm_id": 278374573,
+    "lat": "52.5200066",
+    "lon": "13.4049540",
+    "display_name": "Berlin, Germany",
+    "name": "Berlin",
+    "addresstype": "city",
+    "class": "place",
+    "type": "city",
+    "address": {
+      "city": "Berlin",
+      "country": "Germany",
+      "country_code": "de"
+    }
+  }
+]

@@ -59,6 +59,8 @@ class Clients:
         self.open_meteo = _Endpoint(config.OPEN_METEO)
         self.noaa = _Endpoint(config.NOAA)
         self.wikidata = _Endpoint(config.WIKIDATA)
+        self.photon = _Endpoint(config.PHOTON)
+        self.nominatim = _Endpoint(config.NOMINATIM)
 
     def _all(self) -> tuple[_Endpoint, ...]:
         return (
@@ -70,6 +72,8 @@ class Clients:
             self.open_meteo,
             self.noaa,
             self.wikidata,
+            self.photon,
+            self.nominatim,
         )
 
     async def aclose(self) -> None:

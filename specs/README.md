@@ -14,3 +14,4 @@ Read the existing specs first. Extend the spec that owns the behavior. Create a 
 
 - [`http`](http/spec.md): Outbound HTTP pacing
 - [`CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT`](connector-content/spec.md) — The connector serves its packaged content.
+- [`geocoding`](geocoding/spec.md) — Place search and place alignment (Photon/Nominatim onto the core place vocabulary).

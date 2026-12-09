@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_id": 278374573,
+        "osm_type": "node",
+        "osm_key": "place",
+        "osm_value": "city",
+        "name": "Berlin",
+        "city": "Berlin",
+        "country": "Germany",
+        "countrycode": "DE",
+        "extent": [13.093, 13.761, 52.348, 52.675],
+        "type": "Feature"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [13.405, 52.52]
+      }
+    }
+  ]
+}

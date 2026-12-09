@@ -116,6 +116,30 @@ WIKIDATA = SourceEndpoint(
     page_size=setting("WORLD_REFERENCE_WIKIDATA_PAGE_SIZE", 200, cast=int),
 )
 
+#: Photon (komoot) keyless place search — the geocoding family's primary.
+#: Fair use: no bulk or heavy use; underlying data ODbL 1.0:
+#: https://photon.komoot.io. The process-wide limiter keeps the courtesy.
+PHOTON = SourceEndpoint(
+    base_url=setting("WORLD_REFERENCE_PHOTON_BASE_URL", "https://photon.komoot.io"),
+    min_interval_seconds=setting(
+        "WORLD_REFERENCE_PHOTON_MIN_INTERVAL", 1.0, cast=float
+    ),
+    page_size=setting("WORLD_REFERENCE_PHOTON_PAGE_SIZE", 10, cast=int),
+)
+
+#: Nominatim (OpenStreetMap) place-search fallback — the operator's explicit
+#: choice, never a silent default. The GEV courtesy line: one request at a
+#: time at least 1.1 s apart, an identifying User-Agent, and an authorized
+#: endpoint the operator selects. Unset, empty or invalid values disable the
+#: fallback and the tool answers from Photon only.
+NOMINATIM = SourceEndpoint(
+    base_url=setting("WORLD_REFERENCE_NOMINATIM_BASE_URL", ""),
+    min_interval_seconds=setting(
+        "WORLD_REFERENCE_NOMINATIM_MIN_INTERVAL", 1.1, cast=float
+    ),
+    page_size=setting("WORLD_REFERENCE_NOMINATIM_PAGE_SIZE", 10, cast=int),
+)
+
 #: OLS4 ontology-id per obo vocabulary this connector projects as reference terms.
 OBO_ONTOLOGIES: dict[str, str] = {
     "biological_process": "go",

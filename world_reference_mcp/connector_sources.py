@@ -212,6 +212,23 @@ SOURCES: tuple[Any, ...] = (
         server="world-reference-mcp",
         title_field="label",
     ),
+    source_meta(
+        tool="geocode_place_search",
+        source_id="place_reference_search",
+        record_type="place",
+        id_field="place_ref",
+        preset={
+            "arguments": {
+                "query": "Berlin",
+            },
+            "doc_type": "place",
+            "ontology_class": "Place",
+            "params_style": "args",
+        },
+        records_path="places",
+        server="world-reference-mcp",
+        title_field="name",
+    ),
 )
 
 SCHEMA_MAPPINGS: dict[str, Any] = {
