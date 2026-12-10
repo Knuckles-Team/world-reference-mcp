@@ -27,3 +27,4 @@ None.
 ## Delivery mapping
 
 Component: world-reference-mcp connector, geocoding family.
+Part: conn.knowledge.world-reference-mcp — world-reference-mcp

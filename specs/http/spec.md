@@ -22,6 +22,7 @@ None.
 ## Delivery mapping
 
 Component: world-reference-mcp connector
+Part: conn.knowledge.world-reference-mcp — world-reference-mcp
 
 Code: ../../world_reference_mcp/__init__.py
 
