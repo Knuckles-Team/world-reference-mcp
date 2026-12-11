@@ -20,7 +20,7 @@ def register_taxonomy_tools(mcp: FastMCP, clients: Clients) -> None:
         term: str,
         retstart: int = 0,
         retmax: int = 50,
-        modified_since: str = "",  # noqa: V107
+        modified_since: str = "",
     ) -> dict[str, Any]:
         """Search NCBI Taxonomy by an Entrez query term (e.g. ``"Mammalia[Subtree]"``).
 
