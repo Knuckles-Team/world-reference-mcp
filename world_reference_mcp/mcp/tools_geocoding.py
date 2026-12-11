@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from fastmcp import FastMCP
+from scion_sdk.exceptions import RefusalError
 
 from world_reference_mcp import config
 from world_reference_mcp.api import geocoding
@@ -33,9 +34,13 @@ def register_geocoding_tools(mcp: FastMCP, clients: Clients) -> None:
         if not text:
             raise EmptyPlaceQueryError("a place search must name a place")
         if len(text) > MAX_QUERY_LENGTH:
-            raise ValueError(f"the query exceeds {MAX_QUERY_LENGTH} characters")
+            raise RefusalError(
+                "INVALID_ARGUMENT", f"the query exceeds {MAX_QUERY_LENGTH} characters"
+            )
         if not 1 <= limit <= MAX_LIMIT:
-            raise ValueError(f"limit {limit} is outside 1..{MAX_LIMIT}")
+            raise RefusalError(
+                "INVALID_ARGUMENT", f"limit {limit} is outside 1..{MAX_LIMIT}"
+            )
         client = await clients.photon.paced_client()
         fallback = None
         if config.NOMINATIM.base_url:

@@ -6,3 +6,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 
 - [x] T001 [US1] CONN-WORLD-REFERENCE-MCP-HTTP-R001 SDK request pacing.
 - [ ] T002 [US1] CONN-WORLD-REFERENCE-MCP-HTTP-R002 Adopt scion-sdk 0.10.0 import paths. Size: S, 1 PR, 30 minutes.
+- [x] T003 [US1] CONN-WORLD-REFERENCE-MCP-HTTP-R003 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
