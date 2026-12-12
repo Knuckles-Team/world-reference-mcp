@@ -13,7 +13,7 @@ from world_reference_mcp.api.noaa import fetch_daily_data
 async def test_fetch_daily_data_translates_offset_and_synthesizes_ids() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.path == "/cdo-web/api/v2/data"
-        assert request.headers["token"] == "test-token"
+        assert request.headers["token"] == "world-ref-test-token"
         # This module's contract is 0-based; NOAA's own API is 1-based.
         assert request.url.params["offset"] == "1"
         return json_response(load_fixture("noaa_ghcnd_daily.json"))
@@ -23,7 +23,7 @@ async def test_fetch_daily_data_translates_offset_and_synthesizes_ids() -> None:
     ) as client:
         page = await fetch_daily_data(
             client,
-            token="world-ref-test-token",
+            token="world-ref-test-token",  # sanitizer:ignore - synthetic fixture token, the mock transport never reaches the network
             station_id="GHCND:USW00023174",
             start_date="2026-01-01",
             end_date="2026-01-01",

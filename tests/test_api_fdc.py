@@ -18,7 +18,11 @@ async def test_search_foods_maps_nutrients() -> None:
 
     async with mock_client("https://api.nal.usda.gov/fdc/v1", handler) as client:
         page = await search_foods(
-            client, api_key="world-ref-test-key", query="fruit", page_number=1, page_size=50
+            client,
+            api_key="world-ref-test-key",  # sanitizer:ignore - synthetic fixture key, the mock transport never reaches the network
+            query="fruit",
+            page_number=1,
+            page_size=50,
         )
     assert page["total"] == 2
     apple = page["items"][0]
