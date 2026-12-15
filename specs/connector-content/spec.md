@@ -45,6 +45,31 @@ The fleet operator and the engine rely on this behaviour of `world-reference-mcp
 - The `world-reference-mcp` package keeps the entry point and module layout named in the rows.
 - The shared SDK supplies the transport, authentication, retry and certification helpers the rows reuse.
 
+## Cross-connector use cases
+
+World reference data joins other connectors through shared reference keys.
+
+### CQ-1 Which taxon does an observation of an organism refer to?
+
+- Join keys: organism observation and taxon identifiers served by the taxonomy and observation sources
+- OWL: OrganismObservation observedTaxon Taxon
+- SHACL: every organism observation names a taxon identifier
+- UQL: SELECT ?o ?t WHERE { ?o a wr:OrganismObservation ; wr:observedTaxon ?t }
+
+### CQ-2 Which weather observation covers a given place and day?
+
+- Join keys: place references and observation dates
+- OWL: WeatherObservation observedAt Place
+- SHACL: every weather observation carries a date and a station or coordinates
+- UQL: SELECT ?w ?p WHERE { ?w a wr:WeatherObservation ; wr:observedAt ?p }
+
+### CQ-3 Which reference food supplies a nutrient a meal plan requires?
+
+- Join keys: food identifiers and nutrient names
+- OWL: FoodCompositionRecord hasNutrient Nutrient
+- SHACL: every food record names its nutrients
+- UQL: SELECT ?f ?n WHERE { ?f a wr:FoodCompositionRecord ; wr:hasNutrient ?n }
+
 ## Traceability
 
 | Label | Rows | Design section | Test ID | Evidence |

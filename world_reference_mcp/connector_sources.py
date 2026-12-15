@@ -17,6 +17,8 @@ SOURCES: tuple[Any, ...] = (
         source_id="food_fdc",
         record_type="food",
         id_field="fdc_id",
+        ontology_class="FoodCompositionRecord",
+        fields={"fdc_id": "fdc_id"},
         page_param="page_number",
         page_size_param="page_size",
         pagination="page",
@@ -40,6 +42,8 @@ SOURCES: tuple[Any, ...] = (
         source_id="organism_observation_gbif",
         record_type="organism_observation",
         id_field="occurrence_id",
+        ontology_class="OrganismObservation",
+        fields={"occurrence_id": "occurrence_id"},
         cursor_field="last_parsed",
         preset={
             "arguments": {
@@ -61,6 +65,8 @@ SOURCES: tuple[Any, ...] = (
         source_id="organism_observation_inaturalist",
         record_type="organism_observation",
         id_field="observation_id",
+        ontology_class="OrganismObservation",
+        fields={"observation_id": "observation_id"},
         cursor_field="time_observed_at",
         page_param="page",
         page_size_param="per_page",
@@ -84,6 +90,8 @@ SOURCES: tuple[Any, ...] = (
         source_id="reference_term_uberon",
         record_type="reference_term",
         id_field="iri",
+        ontology_class="AnatomyTerm",
+        fields={"iri": "iri"},
         page_param="page",
         page_size_param="size",
         pagination="page",
@@ -107,6 +115,8 @@ SOURCES: tuple[Any, ...] = (
         source_id="taxon_gbif",
         record_type="taxon",
         id_field="gbif_taxon_key",
+        ontology_class="Taxon",
+        fields={"gbif_taxon_key": "gbif_taxon_key"},
         preset={
             "arguments": {
                 "query": "Mammalia",
@@ -129,6 +139,8 @@ SOURCES: tuple[Any, ...] = (
         source_id="taxon_ncbi",
         record_type="taxon",
         id_field="ncbi_taxon_id",
+        ontology_class="Taxon",
+        fields={"ncbi_taxon_id": "ncbi_taxon_id"},
         cursor_field="modification_date",
         preset={
             "arguments": {
@@ -152,6 +164,8 @@ SOURCES: tuple[Any, ...] = (
         source_id="weather_observation_noaa",
         record_type="weather_observation",
         id_field="observation_id",
+        ontology_class="WeatherObservation",
+        fields={"observation_id": "observation_id"},
         preset={
             "arguments": {
                 "end_date": "2026-01-31",
@@ -174,6 +188,8 @@ SOURCES: tuple[Any, ...] = (
         source_id="weather_observation_open_meteo",
         record_type="weather_observation",
         id_field="observation_date",
+        ontology_class="WeatherObservation",
+        fields={"observation_date": "observation_date"},
         preset={
             "arguments": {
                 "latitude": 52.52,
@@ -195,6 +211,8 @@ SOURCES: tuple[Any, ...] = (
         source_id="wikidata_alignment_taxon_ncbi",
         record_type="wikidata_alignment",
         id_field="wikidata_id",
+        ontology_class="Taxon",
+        fields={"wikidata_id": "wikidata_id"},
         preset={
             "arguments": {
                 "entity_type": "taxon_ncbi",
@@ -216,6 +234,8 @@ SOURCES: tuple[Any, ...] = (
         source_id="place_reference_search",
         record_type="place",
         id_field="place_ref",
+        ontology_class="Place",
+        fields={"place_ref": "place_ref"},
         preset={
             "arguments": {
                 "query": "Berlin",
