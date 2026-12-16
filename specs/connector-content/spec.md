@@ -75,3 +75,5 @@ World reference data joins other connectors through shared reference keys.
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R005; it resolves against pipelines' main when its hosting PR merges).
