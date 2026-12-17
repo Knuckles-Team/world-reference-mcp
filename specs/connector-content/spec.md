@@ -35,10 +35,20 @@ The fleet operator and the engine rely on this behaviour of `world-reference-mcp
 ## Requirements
 
 - **FR-001**: Default content. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R001`.
+- **FR-002**: Environment analyst agent. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R004`.
+- **FR-003**: Geographer agent. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R005`.
+- **FR-004**: Nutrition analyst agent: report the nutrient composition of foods from USDA FoodData Central. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R006`.
+- **FR-005**: World reference operator agent. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-006**: Taxonomist agent. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R008`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R001`.
+- **SC-002**: The prompt `world-reference-environment-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R004`.
+- **SC-003**: The prompt `world-reference-geographer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R005`.
+- **SC-004**: The prompt `world-reference-nutrition-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R006`.
+- **SC-005**: The prompt `world-reference-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-006**: The prompt `world-reference-taxonomist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R008`.
 
 ## Assumptions
 
@@ -75,3 +85,8 @@ World reference data joins other connectors through shared reference keys.
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
+| FR-002 | `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R004` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |

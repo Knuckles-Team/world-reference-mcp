@@ -221,6 +221,11 @@ None. The constitution check passed.
 ## Production caller chain
 
 - `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R001`: `world-reference-mcp` in `pyproject.toml` runs `scion_sdk.cli:serve`, which builds the server from the `scion_sdk.connector` entry point `world_reference_mcp:connector` (`world_reference_mcp/__init__.py:30`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
+- `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R004`: MCP `prompts/list` -> `world_reference_mcp/prompts/world-reference-environment-analyst.json` served by the SDK from the package.
+- `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `world_reference_mcp/prompts/world-reference-geographer.json` served by the SDK from the package.
+- `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `world_reference_mcp/prompts/world-reference-nutrition-analyst.json` served by the SDK from the package.
+- `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `world_reference_mcp/prompts/world-reference-operator.json` served by the SDK from the package.
+- `CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `world_reference_mcp/prompts/world-reference-taxonomist.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
