@@ -1,99 +1,80 @@
-# World Reference Mcp
-## MCP
+# World Reference
 
-![PyPI - Version](https://img.shields.io/pypi/v/world-reference-mcp)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-![PyPI - Downloads](https://img.shields.io/pypi/dd/world-reference-mcp)
-![GitHub Repo stars](https://img.shields.io/github/stars/Knuckles-Team/world-reference-mcp)
-![GitHub forks](https://img.shields.io/github/forks/Knuckles-Team/world-reference-mcp)
-![GitHub contributors](https://img.shields.io/github/contributors/Knuckles-Team/world-reference-mcp)
-![PyPI - License](https://img.shields.io/pypi/l/world-reference-mcp)
-![GitHub](https://img.shields.io/github/license/Knuckles-Team/world-reference-mcp)
-![GitHub last commit (by committer)](https://img.shields.io/github/last-commit/Knuckles-Team/world-reference-mcp)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/Knuckles-Team/world-reference-mcp)
-![GitHub closed pull requests](https://img.shields.io/github/issues-pr-closed/Knuckles-Team/world-reference-mcp)
-![GitHub issues](https://img.shields.io/github/issues/Knuckles-Team/world-reference-mcp)
-![GitHub top language](https://img.shields.io/github/languages/top/Knuckles-Team/world-reference-mcp)
-![GitHub language count](https://img.shields.io/github/languages/count/Knuckles-Team/world-reference-mcp)
-![GitHub repo size](https://img.shields.io/github/repo-size/Knuckles-Team/world-reference-mcp)
-![GitHub repo file count (file type)](https://img.shields.io/github/directory-file-count/Knuckles-Team/world-reference-mcp)
-![PyPI - Wheel](https://img.shields.io/pypi/wheel/world-reference-mcp)
-![PyPI - Implementation](https://img.shields.io/pypi/implementation/world-reference-mcp)
+[Pages](https://knuckles-team.github.io/world-reference-mcp/) | [Canopy](https://knuckles-team.github.io/architecture/#repo=world-reference-mcp) | [Organization](https://knuckles-team.github.io/)
 
-> **Documentation** — Installation, deployment, and usage across the API, CLI, MCP,
-> and A2A agent interfaces are maintained in the
-> [official documentation](https://knuckles-team.github.io/world-reference-mcp/).
+[![PyPI](https://img.shields.io/pypi/v/world-reference-mcp)](https://pypi.org/project/world-reference-mcp/) [![License](https://img.shields.io/pypi/l/world-reference-mcp)](LICENSE) [![CI](https://github.com/Knuckles-Team/world-reference-mcp/actions/workflows/connector.yml/badge.svg)](https://github.com/Knuckles-Team/world-reference-mcp/actions/workflows/connector.yml)
 
----
+Look up public reference data: species and taxonomy, ontology terms, food nutrition, wildlife sightings, weather history and places.
 
-## Overview
+## What you can ask
 
-World-reference data — organism taxonomy, OBO reference terms, food/nutrition
-composition, organism and weather observations, and Wikidata alignment — as an
-MCP tool surface and, through `scion-sdk`'s declarative `mcp_tool`
-source adapter, as bounded, checkpointed ingestion streams onto the
-medulla `world_model` ontology (`feat/world-model-ontology`).
+- What is the taxonomic classification of the snow leopard?
+- How much protein and iron are in a cup of cooked lentils?
+- What was the daily weather in Lisbon for the first week of March?
 
----
-
-## Sources
-
-| Ledger row | Sources | Target class |
-|---|---|---|
-| EH-358 (taxonomy) | NCBI Taxonomy (E-utilities), GBIF backbone | `Taxon` |
-| EH-359 (reference terms) | EBI OLS4 (GO, UBERON, ENVO, PATO, ChEBI, FoodOn) | `BiologicalProcessTerm`, `AnatomyTerm`, `EnvironmentTerm`, `QualityTerm`, `ChemicalEntityTerm`, `FoodTerm` |
-| EH-360 (nutrition) | USDA FoodData Central | `FoodCompositionRecord` |
-| EH-361 (observations) | GBIF occurrences, iNaturalist, Open-Meteo, NOAA GHCND | `OrganismObservation`, `WeatherObservation` |
-| EH-362 (alignment) | Wikidata SPARQL | `wikidataId` / `skos:exactMatch` keys for `Taxon`, `ChemicalEntityTerm`, `Country` |
-
----
-
-## Tools
-
-Nine MCP tools, one FastMCP server (`world-reference-mcp` console script):
-`taxonomy_ncbi_search`, `taxonomy_gbif_search`, `reference_term_list`,
-`fdc_food_search`, `gbif_occurrence_search`, `inaturalist_observation_search`,
-`open_meteo_weather_observation`, `noaa_ghcnd_daily`, `wikidata_alignment_search`.
-
-Every tool is keyless except `fdc_food_search` and `noaa_ghcnd_daily`, whose
-credentials are resolved server-side through `scion_sdk.credentials`
-(`WORLD_REFERENCE_FDC_API_KEY`, `WORLD_REFERENCE_NOAA_TOKEN`) — never accepted
-as a tool argument.
-
-See [`AGENTS.md`](AGENTS.md) for architecture, the ontology-mapping
-authority, rate limits, and commands.
-
----
-
-## Installation
+## Use it through Arbora
 
 ```bash
-uv pip install world-reference-mcp
+arbora plugin install --harness <harness>
 ```
 
----
+`<harness>` is one of `claude-code`, `opencode`, `codex`, `grok`. Then ask your harness to find the tools: `find(intent="World Reference tools")`. Arbora serves this connector as the fleet server `world-reference-mcp`.
 
-## Documentation
+If `find` does not list the tools, the connector is not enabled in your Arbora yet. Ask the operator of your Arbora to enable `world-reference-mcp`, or start it yourself as below.
 
-The complete documentation is published as the
-[official documentation site](https://knuckles-team.github.io/world-reference-mcp/) and is
-the recommended reference for installation, deployment, and day-to-day operation.
+Without Arbora, install the package and start the server yourself:
 
----
+```bash
+pip install world-reference-mcp
+world-reference-mcp --transport stdio
+```
 
-## Repository Owners
+## Example
 
-<img width="100%" height="180em" src="https://github-readme-stats.vercel.app/api?username=example&show_icons=true&hide_border=true&&count_private=true&include_all_commits=true" />
+Returns matching places with their coordinates; nothing is changed.
 
-![GitHub followers](https://img.shields.io/github/followers/example)
-![GitHub User's stars](https://img.shields.io/github/stars/example)
+```python
+act(
+    op="fleet.call",
+    params={
+        "server": "world-reference-mcp",
+        "tool": "geocode_place_search",
+        "arguments": {"query": "Lisbon"},
+    },
+)
+```
 
----
+## Tools by purpose
 
-## Contribute
+10 tools; 10 only read and change nothing. The last column names every tool that changes or removes data.
 
-Contributions are welcome! Please ensure code quality by running local checks before submitting pull requests:
-- Format code using `ruff format .`
-- Lint code using `ruff check .`
-- Validate type-safety with `mypy .`
-- Run test suites using `pytest`
+| Purpose | What you can do | Tools that change or remove data |
+|---|---|---|
+| Taxonomy | Search the NCBI Taxonomy and the GBIF backbone for organisms by name. | none |
+| Ontology terms | List the terms of an OBO ontology and find Wikidata items aligned to an external id. | none |
+| Food and nutrition | Search USDA FoodData Central, with the nutrient amounts of each food. | none |
+| Species observations | Search GBIF occurrence records and iNaturalist community observations. | none |
+| Weather history | Fetch daily historical weather for a place or for a NOAA station. | none |
+| Places | Search places by name and get their coordinates. | none |
+
+## Settings
+
+| Setting | Required | What it does |
+|---|---|---|
+| `WORLD_REFERENCE_CONTACT_EMAIL` | no | Contact email sent to public data providers that ask who is calling. |
+| `WORLD_REFERENCE_USER_AGENT` | no | User agent sent to the public data providers. |
+
+Transport, port, TLS profile and telemetry settings that every connector shares come from the SDK (`SCION_*` and `MCP_*`; see the scion-sdk documentation). Secrets are never written to logs.
+
+## Development
+
+```bash
+scripts/bootstrap.sh
+uv run pytest
+```
+
+Architecture and the full environment-variable reference are in [`docs/`](docs/).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
