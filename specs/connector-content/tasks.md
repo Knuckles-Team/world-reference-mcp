@@ -12,3 +12,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T006 [US1] CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R006 Nutrition analyst agent: report the nutrient composition of foods from USDA FoodData Central.
 - [ ] T007 [US1] CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R007 World reference operator agent.
 - [ ] T008 [US1] CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R008 Taxonomist agent.
+- [ ] T009 [US1] CONN-WORLD-REFERENCE-MCP-CONNECTOR-CONTENT-R009 The connector declares what it provides to the core.
